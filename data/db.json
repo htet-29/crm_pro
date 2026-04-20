@@ -1,0 +1,49 @@
+{
+  "activities": [
+    {
+      "type": "call",
+      "contact": "Sarah Johnson",
+      "company": "TechCorp",
+      "action": "Called",
+      "time": "2 hours ago",
+      "icon_name": "Phone"
+    },
+    {
+      "type": "email",
+      "contact": "Mike Chen",
+      "company": "StartupXYZ",
+      "action": "Email sent",
+      "time": "3 hours ago",
+      "icon_name": "Mail"
+    },
+    {
+      "type": "meeting",
+      "contact": "Emma Wilson",
+      "company": "Global Inc",
+      "action": "Meeting scheduled",
+      "time": "5 hours ago",
+      "icon_name": "CheckCircle"
+    },
+    {
+      "type": "lead",
+      "contact": "Alex Martinez",
+      "company": "Innovation Labs",
+      "action": "New lead added",
+      "time": "1 day ago",
+      "icon_name": "UserPlus"
+    },
+    {
+      "type": "call",
+      "contact": "Lisa Brown",
+      "company": "Enterprise Co",
+      "action": "Follow-up Called",
+      "time": "1 day ago",
+      "icon_name": "Phone"
+    }
+  ],
+  "metrics": {
+    "leads": 24,
+    "open_deals": 145000,
+    "tasks_due_today": 7
+  }
+}
