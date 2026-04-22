@@ -73,7 +73,7 @@ const Home = ({ loaderData }: Route.ComponentProps) => {
   });
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-20">
+    <>
       <div className="bg-blue-900 px-6 py-8 text-white">
         <h1 className="text-2xl font-bold">{greeting}</h1>
         <p className="mt-1 text-blue-200">Here's your activity summary</p>
@@ -94,13 +94,14 @@ const Home = ({ loaderData }: Route.ComponentProps) => {
                   <p className="text-sm text-gray-600">{activity.company}</p>
                   {} <p className="mt-1 text-xs text-gray-500">{activity.action}</p>
                 </div>
+                {/*TODO:: Realtime Update*/}
                 <span className="shrink-0 text-xs text-gray-500">{activity.time}</span>
               </div>
             ))}
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 };
 

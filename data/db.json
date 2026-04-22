@@ -45,5 +45,79 @@
     "leads": 24,
     "open_deals": 145000,
     "tasks_due_today": 7
-  }
+  },
+  "contacts": [
+    {
+      "id": "1",
+      "name": "Sarah Johnson",
+      "company": "TechCorp",
+      "status": "customer",
+      "avatar": "SJ",
+      "email": "sarah@techcorp.com",
+      "phone": "+1 555-0123"
+    },
+    {
+      "id": "2",
+      "name": "Mike Chen",
+      "company": "StartupXYZ",
+      "status": "qualified",
+      "avatar": "MC",
+      "email": "mike@startupxyz.com",
+      "phone": "+1 555-0124"
+    },
+    {
+      "id": "3",
+      "name": "Emma Wilson",
+      "company": "Global Inc",
+      "status": "lead",
+      "avatar": "EW",
+      "email": "emma@globalinc.com",
+      "phone": "+1 555-0125"
+    },
+    {
+      "id": "4",
+      "name": "Alex Martinez",
+      "company": "Innovation Labs",
+      "status": "lead",
+      "avatar": "AM",
+      "email": "alex@innovationlabs.com",
+      "phone": "+1 555-0126"
+    },
+    {
+      "id": "5",
+      "name": "Lisa Brown",
+      "company": "Enterprise Co",
+      "status": "qualified",
+      "avatar": "LB",
+      "email": "lisa@enterpriseco.com",
+      "phone": "+1 555-0127"
+    },
+    {
+      "id": "6",
+      "name": "David Kim",
+      "company": "Digital Solutions",
+      "status": "customer",
+      "avatar": "DK",
+      "email": "david@digitalsolutions.com",
+      "phone": "+1 555-0128"
+    },
+    {
+      "id": "7",
+      "name": "Rachel Green",
+      "company": "Marketing Plus",
+      "status": "lead",
+      "avatar": "RG",
+      "email": "rachel@marketingplus.com",
+      "phone": "+1 555-0129"
+    },
+    {
+      "id": "8",
+      "name": "Tom Anderson",
+      "company": "Sales Force",
+      "status": "customer",
+      "avatar": "TA",
+      "email": "tom@salesforce.com",
+      "phone": "+1 555-0130"
+    }
+  ]
 }

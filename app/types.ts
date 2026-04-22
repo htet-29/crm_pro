@@ -1,8 +1,6 @@
 import type { LucideProps } from 'lucide-react';
 import type { ActivitiesIcons } from './icons';
 
-export type Screen = 'dashboard' | 'contacts' | 'tasks' | 'reports' | 'settings';
-
 export type MetricsResponse = {
   leads: number;
   open_deals: number;
@@ -28,4 +26,16 @@ export type ActivitiesResponse = {
   action: string;
   time: string;
   icon_name: keyof IconMap;
+};
+
+export type Status = 'lead' | 'qualified' | 'customer';
+
+export type ContactsResponse = {
+  id: string;
+  name: string;
+  company: string;
+  status: Status;
+  avatar: string;
+  email: string;
+  phone: string;
 };

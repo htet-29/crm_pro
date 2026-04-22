@@ -3,9 +3,9 @@ import BottomNavigation from '~/components/BottomNavigation';
 
 const HomeLayout = () => {
   return (
-    <div>
+    <div className="min-h-screen bg-gray-50 pb-20">
       <Outlet />
-      <BottomNavigation activeScreen="dashboard" onNavigate={() => {}} />
+      <BottomNavigation />
     </div>
   );
 };
