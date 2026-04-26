@@ -22,9 +22,10 @@ export type ActivitiesResponse = {
   id: string;
   type: string;
   contact: string;
+  contact_id: string; // H-5: FK to contacts.id — enables linking activities → detail page
   company: string;
   action: string;
-  time: string;
+  created_at: string; // H-4: ISO 8601 timestamp — rendered with date-fns
   icon_name: keyof IconMap;
 };
 

@@ -1,8 +1,16 @@
 import type { Route } from './+types/index';
-import { Users, DollarSign, CheckCircle } from 'lucide-react';
+import { Users, DollarSign, CheckCircle, AlertCircle } from 'lucide-react';
+import { isRouteErrorResponse, useRouteError } from 'react-router';
 import ActivityMetrics from '~/components/ActivityMetrics';
+import RecentActivity from '~/components/RecentActivities';
 import { ActivitiesIcons, FALLBACK_ICON } from '~/icons';
 import type { MetricsResponse, ActivitiesResponse } from '~/types';
+import { apiFetch } from '~/lib/api';
+
+// H-7: Per-route meta
+export function meta() {
+  return [{ title: 'Dashboard — CRM Pro' }];
+}
 
 const METRIC_CONFIG = {
   leads: {
@@ -22,9 +30,8 @@ const METRIC_CONFIG = {
   },
 };
 
-export const loader = async ({
-  request,
-}: Route.LoaderArgs): Promise<{
+// H-10: Uses apiFetch instead of raw fetch
+export const loader = async (): Promise<{
   metrics: MetricsResponse;
   activities: ActivitiesResponse[];
   greeting: string;
@@ -32,22 +39,12 @@ export const loader = async ({
   const hour = new Date().getHours();
   const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
 
-  const url = new URL(request.url);
-
-  const [metricsRes, activitisRes] = await Promise.all([
-    fetch(`${import.meta.env.VITE_API_URL}/metrics`),
-    fetch(`${import.meta.env.VITE_API_URL}/activities`),
+  const [metrics, activities] = await Promise.all([
+    apiFetch<MetricsResponse>('/metrics'),
+    apiFetch<ActivitiesResponse[]>('/activities'),
   ]);
-  if (!metricsRes.ok || !activitisRes.ok) throw new Error('failed to fetch metrics or activities');
 
-  const metrics: MetricsResponse = await metricsRes.json();
-  const activities: ActivitiesResponse[] = await activitisRes.json();
-
-  return {
-    metrics,
-    activities,
-    greeting,
-  };
+  return { metrics, activities, greeting };
 };
 
 const Home = ({ loaderData }: Route.ComponentProps) => {
@@ -83,20 +80,9 @@ const Home = ({ loaderData }: Route.ComponentProps) => {
         <ActivityMetrics metrics={displayMetrics} />
         <div className="mt-6">
           <h2 className="mb-3 text-lg font-bold text-gray-900">Recent Activity</h2>
-          <div className="bg-whitte divide-y divide-gray-100 rounded-xl shadow-sm">
-            {displayActivities.map((activity, index) => (
-              <div key={index} className="flex items-start gap-3 p-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gray-100">
-                  <activity.icon className="h-5 w-5 text-gray-600" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-gray-900">{activity.contact}</p>
-                  <p className="text-sm text-gray-600">{activity.company}</p>
-                  {} <p className="mt-1 text-xs text-gray-500">{activity.action}</p>
-                </div>
-                {/*TODO:: Realtime Update*/}
-                <span className="shrink-0 text-xs text-gray-500">{activity.time}</span>
-              </div>
+          <div className="divide-y divide-gray-100 rounded-xl bg-white shadow-sm">
+            {displayActivities.map((activity) => (
+              <RecentActivity key={activity.id} activity={activity} />
             ))}
           </div>
         </div>
@@ -106,3 +92,31 @@ const Home = ({ loaderData }: Route.ComponentProps) => {
 };
 
 export default Home;
+
+// ── Route-level Error Boundary (C-6) ────────────────────────────────────────
+// Renders inside the layout so BottomNavigation stays visible on failure.
+export function ErrorBoundary() {
+  const error = useRouteError();
+
+  const message = isRouteErrorResponse(error)
+    ? `${error.status} — ${error.data || error.statusText}`
+    : error instanceof Error
+      ? error.message
+      : 'An unexpected error occurred.';
+
+  return (
+    <div className="flex flex-col items-center gap-4 px-6 py-20 text-center">
+      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-red-100">
+        <AlertCircle className="h-8 w-8 text-red-600" />
+      </div>
+      <h2 className="text-lg font-bold text-gray-900">Failed to load dashboard</h2>
+      <p className="max-w-xs text-sm text-gray-500">{message}</p>
+      <a
+        href="/"
+        className="mt-2 rounded-lg bg-blue-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-800"
+      >
+        Try again
+      </a>
+    </div>
+  );
+}

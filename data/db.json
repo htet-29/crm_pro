@@ -1,44 +1,74 @@
 {
   "activities": [
     {
+      "id": "act-a1b2c3d4-0001",
       "type": "call",
       "contact": "Sarah Johnson",
+      "contact_id": "c-550e8400-0001-41d4-a716-446655440001",
       "company": "TechCorp",
       "action": "Called",
-      "time": "2 hours ago",
+      "created_at": "2026-04-26T12:30:00.000Z",
       "icon_name": "Phone"
     },
     {
+      "id": "act-a1b2c3d4-0002",
       "type": "email",
       "contact": "Mike Chen",
+      "contact_id": "c-550e8400-0002-41d4-a716-446655440002",
       "company": "StartupXYZ",
       "action": "Email sent",
-      "time": "3 hours ago",
+      "created_at": "2026-04-26T11:15:00.000Z",
       "icon_name": "Mail"
     },
     {
+      "id": "act-a1b2c3d4-0003",
       "type": "meeting",
       "contact": "Emma Wilson",
+      "contact_id": "c-550e8400-0003-41d4-a716-446655440003",
       "company": "Global Inc",
       "action": "Meeting scheduled",
-      "time": "5 hours ago",
+      "created_at": "2026-04-26T09:00:00.000Z",
       "icon_name": "CheckCircle"
     },
     {
+      "id": "act-a1b2c3d4-0004",
       "type": "lead",
       "contact": "Alex Martinez",
+      "contact_id": "c-550e8400-0004-41d4-a716-446655440004",
       "company": "Innovation Labs",
       "action": "New lead added",
-      "time": "1 day ago",
+      "created_at": "2026-04-25T14:45:00.000Z",
       "icon_name": "UserPlus"
     },
     {
+      "id": "act-a1b2c3d4-0005",
       "type": "call",
       "contact": "Lisa Brown",
+      "contact_id": "c-550e8400-0005-41d4-a716-446655440005",
       "company": "Enterprise Co",
       "action": "Follow-up Called",
-      "time": "1 day ago",
+      "created_at": "2026-04-25T10:00:00.000Z",
       "icon_name": "Phone"
+    },
+    {
+      "id": "act-a1b2c3d4-0006",
+      "type": "email",
+      "contact": "David Kim",
+      "contact_id": "c-550e8400-0006-41d4-a716-446655440006",
+      "company": "Digital Solutions",
+      "action": "Proposal sent",
+      "created_at": "2026-04-24T16:20:00.000Z",
+      "icon_name": "Mail"
+    },
+    {
+      "id": "act-a1b2c3d4-0007",
+      "type": "meeting",
+      "contact": "Rachel Green",
+      "contact_id": "c-550e8400-0007-41d4-a716-446655440007",
+      "company": "Marketing Plus",
+      "action": "Demo completed",
+      "created_at": "2026-04-24T11:00:00.000Z",
+      "icon_name": "CheckCircle"
     }
   ],
   "metrics": {
@@ -48,76 +78,148 @@
   },
   "contacts": [
     {
-      "id": "1",
+      "id": "c-550e8400-0001-41d4-a716-446655440001",
       "name": "Sarah Johnson",
       "company": "TechCorp",
       "status": "customer",
       "avatar": "SJ",
       "email": "sarah@techcorp.com",
-      "phone": "+1 555-0123"
+      "phone": "+1 555-0123",
+      "created_at": "2025-11-14T08:00:00.000Z",
+      "updated_at": "2026-04-26T12:30:00.000Z"
     },
     {
-      "id": "2",
+      "id": "c-550e8400-0002-41d4-a716-446655440002",
       "name": "Mike Chen",
       "company": "StartupXYZ",
       "status": "qualified",
       "avatar": "MC",
       "email": "mike@startupxyz.com",
-      "phone": "+1 555-0124"
+      "phone": "+1 555-0124",
+      "created_at": "2025-12-01T09:30:00.000Z",
+      "updated_at": "2026-04-26T11:15:00.000Z"
     },
     {
-      "id": "3",
+      "id": "c-550e8400-0003-41d4-a716-446655440003",
       "name": "Emma Wilson",
       "company": "Global Inc",
       "status": "lead",
       "avatar": "EW",
       "email": "emma@globalinc.com",
-      "phone": "+1 555-0125"
+      "phone": "+1 555-0125",
+      "created_at": "2026-01-07T10:00:00.000Z",
+      "updated_at": "2026-04-26T09:00:00.000Z"
     },
     {
-      "id": "4",
+      "id": "c-550e8400-0004-41d4-a716-446655440004",
       "name": "Alex Martinez",
       "company": "Innovation Labs",
       "status": "lead",
       "avatar": "AM",
       "email": "alex@innovationlabs.com",
-      "phone": "+1 555-0126"
+      "phone": "+1 555-0126",
+      "created_at": "2026-02-15T11:30:00.000Z",
+      "updated_at": "2026-04-25T14:45:00.000Z"
     },
     {
-      "id": "5",
+      "id": "c-550e8400-0005-41d4-a716-446655440005",
       "name": "Lisa Brown",
       "company": "Enterprise Co",
       "status": "qualified",
       "avatar": "LB",
       "email": "lisa@enterpriseco.com",
-      "phone": "+1 555-0127"
+      "phone": "+1 555-0127",
+      "created_at": "2026-01-22T14:00:00.000Z",
+      "updated_at": "2026-04-25T10:00:00.000Z"
     },
     {
-      "id": "6",
+      "id": "c-550e8400-0006-41d4-a716-446655440006",
       "name": "David Kim",
       "company": "Digital Solutions",
       "status": "customer",
       "avatar": "DK",
       "email": "david@digitalsolutions.com",
-      "phone": "+1 555-0128"
+      "phone": "+1 555-0128",
+      "created_at": "2025-10-30T07:45:00.000Z",
+      "updated_at": "2026-04-24T16:20:00.000Z"
     },
     {
-      "id": "7",
+      "id": "c-550e8400-0007-41d4-a716-446655440007",
       "name": "Rachel Green",
       "company": "Marketing Plus",
       "status": "lead",
       "avatar": "RG",
       "email": "rachel@marketingplus.com",
-      "phone": "+1 555-0129"
+      "phone": "+1 555-0129",
+      "created_at": "2026-03-10T13:15:00.000Z",
+      "updated_at": "2026-04-24T11:00:00.000Z"
     },
     {
-      "id": "8",
+      "id": "c-550e8400-0008-41d4-a716-446655440008",
       "name": "Tom Anderson",
       "company": "Sales Force",
       "status": "customer",
       "avatar": "TA",
       "email": "tom@salesforce.com",
-      "phone": "+1 555-0130"
+      "phone": "+1 555-0130",
+      "created_at": "2025-09-18T09:00:00.000Z",
+      "updated_at": "2026-04-20T15:00:00.000Z"
+    },
+    {
+      "id": "c-550e8400-0009-41d4-a716-446655440009",
+      "name": "Priya Patel",
+      "company": "CloudScale",
+      "status": "qualified",
+      "avatar": "PP",
+      "email": "priya@cloudscale.io",
+      "phone": "+1 555-0131",
+      "created_at": "2026-03-28T10:00:00.000Z",
+      "updated_at": "2026-04-22T12:00:00.000Z"
+    },
+    {
+      "id": "c-550e8400-0010-41d4-a716-446655440010",
+      "name": "James Nguyen",
+      "company": "FinTech Pro",
+      "status": "lead",
+      "avatar": "JN",
+      "email": "james@fintechpro.com",
+      "phone": "+1 555-0132",
+      "created_at": "2026-04-10T08:30:00.000Z",
+      "updated_at": "2026-04-18T09:30:00.000Z"
+    },
+    {
+      "id": "c-550e8400-0011-41d4-a716-446655440011",
+      "name": "Olivia Torres",
+      "company": "RetailEdge",
+      "status": "customer",
+      "avatar": "OT",
+      "email": "olivia@retailedge.com",
+      "phone": "+1 555-0133",
+      "created_at": "2025-08-05T11:00:00.000Z",
+      "updated_at": "2026-04-15T14:00:00.000Z"
+    },
+    {
+      "id": "c-550e8400-0012-41d4-a716-446655440012",
+      "name": "Daniel Wright",
+      "company": "HealthFirst",
+      "status": "qualified",
+      "avatar": "DW",
+      "email": "daniel@healthfirst.org",
+      "phone": "+1 555-0134",
+      "created_at": "2026-02-01T09:00:00.000Z",
+      "updated_at": "2026-04-12T10:45:00.000Z"
+    },
+    {
+      "name": "Htet Hlaing Win",
+      "company": "htetcoporation",
+      "email": "htethliangwin.bsn29@gmail.com",
+      "phone": "09685535338",
+      "status": "qualified",
+      "avatar": "HH",
+      "created_at": "2026-04-26T17:40:40.112Z",
+      "updated_at": "2026-04-26T17:40:40.112Z",
+      "id": "sk2kcIo6Qk4"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
