@@ -5,6 +5,7 @@ import { ContactSchema, type ContactFieldErrors } from '~/lib/schemas';
 import { apiFetch } from '~/lib/api';
 import { CONTACT_STATUSES, STATUS_LABELS } from '~/constants';
 import type { ContactsResponse } from '~/types';
+import { z } from 'zod';
 
 // H-7: Per-route meta
 export function meta() {
@@ -17,7 +18,7 @@ export const action = async ({ request }: Route.ActionArgs) => {
 
   const result = ContactSchema.safeParse(raw);
   if (!result.success) {
-    return { errors: result.error.flatten().fieldErrors as ContactFieldErrors };
+    return { errors: z.flattenError(result.error).fieldErrors as ContactFieldErrors };
   }
 
   // Derive 2-char avatar from initials
@@ -63,9 +64,8 @@ const Field = ({
         name={name}
         type={type}
         required={required}
-        className={`rounded-lg border px-3 py-2.5 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-900 ${
-          error ? 'border-red-400' : 'border-gray-300'
-        }`}
+        className={`rounded-lg border px-3 py-2.5 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-900 ${error ? 'border-red-400' : 'border-gray-300'
+          }`}
       />
     )}
     {error && <p className="text-xs text-red-500">{error[0]}</p>}

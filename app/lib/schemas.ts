@@ -12,4 +12,4 @@ export const ContactSchema = z.object({
 });
 
 export type ContactFormData = z.infer<typeof ContactSchema>;
-export type ContactFieldErrors = z.inferFlattenedErrors<typeof ContactSchema>['fieldErrors'];
+export type ContactFieldErrors = z.core.$ZodFlattenedError<z.input<typeof ContactSchema>>['fieldErrors'];
